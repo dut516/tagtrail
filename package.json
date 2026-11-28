@@ -1,0 +1,83 @@
+{
+  "name": "tagtrail",
+  "displayName": "%displayName%",
+  "description": "%description%",
+  "version": "0.1.0",
+  "publisher": "sukyo",
+  "license": "MIT",
+  "icon": "images/icon.png",
+  "repository": { "type": "git", "url": "https://github.com/dut516/tagtrail" },
+  "homepage": "https://github.com/dut516/tagtrail#readme",
+  "bugs": { "url": "https://github.com/dut516/tagtrail/issues" },
+  "engines": { "vscode": "^1.85.0" },
+  "categories": ["Other", "Visualization"],
+  "keywords": ["todo", "todo tree", "fixme", "tasks", "comments", "highlight", "hack", "note", "bug", "export"],
+  "main": "./dist/extension.js",
+  "l10n": "./l10n",
+  "activationEvents": ["onStartupFinished"],
+  "contributes": {
+    "views": {
+      "explorer": [{ "id": "tagtrail.tree", "name": "%view.name%" }]
+    },
+    "viewsWelcome": [{ "view": "tagtrail.tree", "contents": "%view.welcome%" }],
+    "commands": [
+      { "command": "tagtrail.refresh", "title": "%cmd.refresh%", "category": "Tagtrail", "icon": "$(refresh)" },
+      { "command": "tagtrail.currentFileOn", "title": "%cmd.currentFileOn%", "category": "Tagtrail", "icon": "$(file)" },
+      { "command": "tagtrail.currentFileOff", "title": "%cmd.currentFileOff%", "category": "Tagtrail", "icon": "$(files)" },
+      { "command": "tagtrail.toggleCurrentFile", "title": "%cmd.toggleCurrentFile%", "category": "Tagtrail" },
+      { "command": "tagtrail.groupByFile", "title": "%cmd.groupByFile%", "category": "Tagtrail", "icon": "$(list-tree)" },
+      { "command": "tagtrail.groupByTag", "title": "%cmd.groupByTag%", "category": "Tagtrail", "icon": "$(tag)" },
+      { "command": "tagtrail.groupByOwner", "title": "%cmd.groupByOwner%", "category": "Tagtrail", "icon": "$(person)" },
+      { "command": "tagtrail.changedOn", "title": "%cmd.changedOn%", "category": "Tagtrail", "icon": "$(git-compare)" },
+      { "command": "tagtrail.changedOff", "title": "%cmd.changedOff%", "category": "Tagtrail", "icon": "$(clear-all)" },
+      { "command": "tagtrail.export", "title": "%cmd.export%", "category": "Tagtrail", "icon": "$(export)" },
+      { "command": "tagtrail.focus", "title": "%cmd.focus%", "category": "Tagtrail" },
+      { "command": "tagtrail.enterLicense", "title": "%cmd.enterLicense%", "category": "Tagtrail" },
+      { "command": "tagtrail.removeLicense", "title": "%cmd.removeLicense%", "category": "Tagtrail" },
+      { "command": "tagtrail.buyPro", "title": "%cmd.buyPro%", "category": "Tagtrail" }
+    ],
+    "menus": {
+      "view/title": [
+        { "command": "tagtrail.currentFileOn", "when": "view == tagtrail.tree && !tagtrail.currentFileOnly", "group": "navigation@1" },
+        { "command": "tagtrail.currentFileOff", "when": "view == tagtrail.tree && tagtrail.currentFileOnly", "group": "navigation@1" },
+        { "command": "tagtrail.changedOn", "when": "view == tagtrail.tree && !tagtrail.changedOnly", "group": "navigation@2" },
+        { "command": "tagtrail.changedOff", "when": "view == tagtrail.tree && tagtrail.changedOnly", "group": "navigation@2" },
+        { "command": "tagtrail.refresh", "when": "view == tagtrail.tree", "group": "navigation@9" },
+        { "command": "tagtrail.groupByFile", "when": "view == tagtrail.tree", "group": "1_group@1" },
+        { "command": "tagtrail.groupByTag", "when": "view == tagtrail.tree", "group": "1_group@2" },
+        { "command": "tagtrail.groupByOwner", "when": "view == tagtrail.tree", "group": "1_group@3" },
+        { "command": "tagtrail.export", "when": "view == tagtrail.tree", "group": "2_export@1" }
+      ],
+      "commandPalette": [
+        { "command": "tagtrail.currentFileOn", "when": "false" },
+        { "command": "tagtrail.currentFileOff", "when": "false" },
+        { "command": "tagtrail.focus", "when": "false" }
+      ]
+    },
+    "configuration": {
+      "title": "Tagtrail",
+      "properties": {
+        "tagtrail.tags": { "type": "array", "items": { "type": "string" }, "default": ["TODO", "FIXME", "BUG", "HACK", "XXX", "NOTE"], "description": "%cfg.tags%" },
+        "tagtrail.caseSensitive": { "type": "boolean", "default": true, "description": "%cfg.caseSensitive%" },
+        "tagtrail.highlight": { "type": "boolean", "default": true, "description": "%cfg.highlight%" },
+        "tagtrail.colors": { "type": "object", "additionalProperties": { "type": "string" }, "default": {}, "markdownDescription": "%cfg.colors%" },
+        "tagtrail.include": { "type": "string", "default": "**/*", "description": "%cfg.include%" },
+        "tagtrail.exclude": { "type": "array", "items": { "type": "string" }, "default": ["**/node_modules/**", "**/dist/**", "**/build/**", "**/out/**", "**/vendor/**", "**/.venv/**", "**/venv/**", "**/*.min.*", "**/*.map", "**/*.lock", "**/package-lock.json"], "description": "%cfg.exclude%" },
+        "tagtrail.maxFiles": { "type": "number", "default": 20000, "description": "%cfg.maxFiles%" },
+        "tagtrail.maxFileSizeKB": { "type": "number", "default": 1024, "description": "%cfg.maxFileSizeKB%" }
+      }
+    }
+  },
+  "scripts": {
+    "test": "node --test tests/unit.test.js",
+    "test:vscode": "npm run build && node tests/run-vscode.js",
+    "build": "esbuild src/extension.js --bundle --platform=node --target=node18 --format=cjs --external:vscode --outfile=dist/extension.js --minify --legal-comments=external",
+    "vscode:prepublish": "npm run build",
+    "package": "vsce package --no-yarn"
+  },
+  "devDependencies": {
+    "@vscode/test-electron": "3.1.0",
+    "@vscode/vsce": "4.1.1",
+    "esbuild": "^0.25.12"
+  }
+}
