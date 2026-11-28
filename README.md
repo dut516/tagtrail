@@ -41,6 +41,10 @@ Everything runs inside VS Code. No telemetry. The only network call is the Pro l
 
 Korean UI included (한국어 메뉴 지원).
 
+## Also from the same author
+
+**[Docquill – Python Docstring Generator](https://marketplace.visualstudio.com/items?itemName=sukyo.docquill)** — type `"""` under a `def` and get a Google, NumPy or Sphinx docstring; it keeps the docstring in sync when you add or rename arguments. Docstrings and TODOs: the two things that drift when code changes.
+
 ## License
 
 MIT
