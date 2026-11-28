@@ -45,6 +45,8 @@ Korean UI included (한국어 메뉴 지원).
 
 **[Docquill – Python Docstring Generator](https://marketplace.visualstudio.com/items?itemName=sukyo.docquill)** — type `"""` under a `def` and get a Google, NumPy or Sphinx docstring; it keeps the docstring in sync when you add or rename arguments. Docstrings and TODOs: the two things that drift when code changes.
 
+**[Doxquill – Doxygen Documentation Generator for C/C++](https://marketplace.visualstudio.com/items?itemName=sukyo.doxquill)** — Doxygen comments for C, C++ and CUDA: type `/**` and press Enter; a maintained, doxdocgen-compatible successor.
+
 ## License
 
 MIT
